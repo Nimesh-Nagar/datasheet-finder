@@ -6,6 +6,7 @@ import httpx
 
 from app.config import Settings
 from app.models import DocType, DocumentHit
+# from app.ranking.relevance import is_relevant
 from app.sources.base import SourceAdapter, SourceError
 
 
@@ -80,6 +81,13 @@ class DigiKeyAdapter(SourceAdapter):
                 # many variants share one datasheet
                 seen_urls.add(hit.url)
                 hits.append(hit)
+
+        # hits = [hit for hit in await DigiKeyAdapter.search(query) if is_relevant(hit, query)]
+        # hits = []
+
+        # for hit in await DigiKeyAdapter.search(query):
+        #     if is_relevant(hit, query):
+        #         hits.append(hit)
 
         return hits
 
