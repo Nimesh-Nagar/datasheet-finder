@@ -1,0 +1,14 @@
+
+First, get a token:
+
+curl -s -X POST https://api.digikey.com/v1/oauth2/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "client_id=GtlbAQZiK4vPeGf6Z3ccf9BWDeg8G7ksHznnlOBSsBNpureo&client_secret=6AaY1kzOLqL88SGGGkgOJKEIoAeCONOI9B9baGF6ocrNUMGAAecuvQKh9DzF87SX&grant_type=client_credentials"
+  
+
+Search with the token 
+curl -s -X POST https://api.digikey.com/products/v4/search/keyword \
+  -H "Authorization: Bearer vfAVgjqOwAGiPbXuvDV97cl6PRsg" \
+  -H "X-DIGIKEY-Client-Id: GtlbAQZiK4vPeGf6Z3ccf9BWDeg8G7ksHznnlOBSsBNpureo" \
+  -H "Content-Type: application/json" \
+  -d '{"Keywords": "STM32F407", "Limit": 3, "Offset": 0}'
