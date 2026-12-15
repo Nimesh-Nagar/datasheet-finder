@@ -9,11 +9,7 @@ from app.sources.base import SourceError
 from app.sources.digi_key import DigiKeyAdapter
 from app.ranking.relevance import is_relevant
 
-# QUERIES = ["STM32F407", "MCXN236", "frdm mcxn236", "esp32", "nonexistentpartnumber12345", "LM317", "ATmega328P", "74HC595", "ADXL345", "MAX7219"]
-
-QUERIES = ["cortexA72"]
-
-
+QUERIES = ["STM32F407", "MCXN236", "frdm mcxn236", "esp32", "nonexistentpartnumber12345", "LM317", "ATmega328P", "74HC595", "ADXL345", "MAX7219"]
 
 async def main() -> None:
     async with httpx.AsyncClient(timeout=15) as client:
