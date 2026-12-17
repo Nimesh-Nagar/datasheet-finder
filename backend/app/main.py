@@ -9,7 +9,9 @@ from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI, Depends, Request, Query
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel 
+from pathlib import Path
 
 from app.config import get_settings
 from app.models import DocumentHit
@@ -58,4 +60,8 @@ async def search(
     return SearchResponse(query=result.query, hits=result.hits, errors=result.errors)
 
 
+# serve the webpage from the toplevel of the backend directory, which is where the frontend/ is placed
+# Mounted last so that /api/* endpoints take precedence over static files.
 
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend" 
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
