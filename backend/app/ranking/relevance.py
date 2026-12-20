@@ -1,12 +1,12 @@
+"""Decides whether a hit is about the part the user asked for."""
+
 from app.models import DocumentHit
+from app.normalize.query import NormalizedQuery
+from app.normalize.text import normalize  # re-exported: older imports of normalize from here keep working
 
-def normalize(text: str) -> str:
-    """ Uppercase and remove non-alphanumeric characters from the text. 'stm32 f407' -> 'STM32F407' """
-    return "".join(filter(str.isalnum, text.upper()))
 
-def is_relevant(hit: DocumentHit, query: str) -> bool:
-    """ Returns True if the hit is relevant to the query. A hit is relevant if its part number starts with the normalized query. """
+def is_relevant(hit: DocumentHit, query: NormalizedQuery) -> bool:
+    """True if the hit's part number starts with any of the query's prefixes."""
+    part = normalize(hit.part_number)
+    return any(part.startswith(prefix) for prefix in query.prefixes)
 
-    # return normalize(query) in normalize(hit.part_number)
-
-    return normalize(hit.part_number).startswith(normalize(query))  

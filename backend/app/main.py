@@ -60,7 +60,7 @@ async def search(
     return SearchResponse(query=result.query, hits=result.hits, errors=result.errors)
 
 
-# serve the webpage from the toplevel of the backend directory, which is where the frontend/ is placed
+# Serve the web page from the top-level frontend/ folder (next to backend/).
 # Mounted last so that /api/* endpoints take precedence over static files.
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend" 

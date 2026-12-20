@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app, get_search_service
@@ -27,6 +28,11 @@ class BrokenAdapter(SourceAdapter):
 
 # No "with TestClient(app)": startup (lifespan) doesn't run, so no .env or real DigiKey is needed.
 client = TestClient(app)
+
+@pytest.fixture(autouse=True)
+def reset_overrides():
+    yield                                  # the test runs here
+    app.dependency_overrides.clear()
 
 
 def use_adapters(*adapters):

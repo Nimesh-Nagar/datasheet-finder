@@ -1,0 +1,26 @@
+{
+    "SAMD21": {
+        "prefixes": [
+            "ATSAMD21"
+        ],
+        "manufacturer": "Microchip"
+    },
+    "IMXRT1062": {
+        "prefixes": [
+            "MIMXRT1062"
+        ],
+        "manufacturer": "NXP"
+    },
+    "RA4M1": {
+        "prefixes": [
+            "R7FA4M1"
+        ],
+        "manufacturer": "Renesas"
+    },
+    "RP2040": {
+        "prefixes": [
+            "SC0914"
+        ],
+        "manufacturer": "Raspberry Pi"
+    }
+}
