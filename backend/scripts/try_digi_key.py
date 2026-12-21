@@ -16,7 +16,7 @@ from app.normalize.query import QueryNormalizer
 
 #QUERIES = ["RP2040"] # Rpi 
 
-QUERIES = ["i.MX RT1062", "MIMXRT1062"]
+QUERIES = ["i.MX RT1062", "MIMXRT1062","frdm mcxn236", "esp32", "RP2040"]
 FILTER_RELEVANT = False # True = only relevant hits, False = everything DigiKey returned
 
 async def main() -> None:

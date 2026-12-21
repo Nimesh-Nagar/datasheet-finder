@@ -1,4 +1,4 @@
-"""Run popular parts through DigiKey + the relevance filter and print a report.
+"""Run popular parts through the full search pipeline (SearchService) and print a report.
 
 Usage (from backend/):  python3 -m scripts.check_popular
 Also writes the results to scripts/popular_results.csv so you can compare runs.
@@ -12,14 +12,14 @@ from urllib.parse import urlparse
 import httpx
 
 from app.config import get_settings
-from app.ranking.relevance import is_relevant
-from app.sources.base import SourceError
+from app.ranking.ranker import CHIP
+from app.search import SearchService
 from app.sources.digi_key import DigiKeyAdapter
-from app.normalize.query import QueryNormalizer
 
 # (query as a user would type it, manufacturer, what makes it interesting)
 PARTS = [
     # Microcontrollers
+    ("esp32", "Espressif", "generic family name"),
     ("STM32F103C8", "STMicroelectronics", "Blue Pill MCU"),
     ("ATmega328P", "Microchip", "Arduino Uno MCU"),
     ("samd21", "Microchip", "user skips the AT prefix"),
@@ -51,8 +51,6 @@ PARTS = [
 CSV_PATH = Path(__file__).parent / "popular_results.csv"
 DELAY_SECONDS = 0.5  # be polite to the API: don't fire 23 requests at once
 
-normalizer = QueryNormalizer()
-
 def domain(url: str) -> str:
     return urlparse(url).netloc.removeprefix("www.")
 
@@ -60,39 +58,42 @@ def domain(url: str) -> str:
 async def main() -> None:
     rows = []
     async with httpx.AsyncClient(timeout=20) as client:
-        adapter = DigiKeyAdapter(get_settings(), client)
+        service = SearchService([DigiKeyAdapter(get_settings(), client)])  # same path as the website
         for query, maker, note in PARTS:
-            normalized = normalizer.normalize(query)
-            raw, error = [], ""
-            for term in normalized.search_terms:  # usually 1 term; 2 when an alias applies
-                try:
-                    raw += await adapter.search(term)
-                except SourceError as exc:
-                    error = str(exc)
-            raw = list({h.url: h for h in raw}.values())  # same PDF found by two terms counts once
-            kept = [h for h in raw if is_relevant(h, normalized)]
+            result = await service.search(query)
+            chip_docs = [r for r in result.hits if r.group == CHIP]
+            top = result.hits[0] if result.hits else None
             rows.append({
                 "query": query,
                 "expected_maker": maker,
-                "raw_hits": len(raw),
-                "relevant_hits": len(kept),
-                "makers_found": "; ".join(sorted({h.manufacturer for h in kept})),
-                "first_part": kept[0].part_number if kept else "",
-                "first_url_site": domain(kept[0].url) if kept else "",
+                "raw_hits": result.raw_count,
+                "chip_docs": len(chip_docs),
+                "related_docs": len(result.hits) - len(chip_docs),
+                "first_part": top.hit.part_number if top else "",
+                "first_type": top.hit.document_type.value if top else "",
+                "first_site": domain(top.hit.url) if top else "",
+                "first_official": bool(top and top.official),
+                "first_score": top.score if top else "",
+                "first_variants": len(top.variants) if top else 0,
+                "makers_found": "; ".join(sorted({r.hit.manufacturer for r in chip_docs})),
                 "note": note,
-                "error": error,
+                "error": "; ".join(result.errors),
             })
             await asyncio.sleep(DELAY_SECONDS)
 
-    print(f"\n{'QUERY':<16}{'RAW':>4}{'KEPT':>5}  {'FIRST PART':<22}{'SITE':<22}MAKERS")
-    print("-" * 100)
+    print(f"\n{'QUERY':<14}{'RAW':>4}{'CHIP':>5}{'REL':>4}  {'FIRST PART':<20}{'TYPE':<11}{'SITE':<22}{'OFF':<4}{'VAR':>4}")
+    print("-" * 92)
     for r in rows:
-        flag = "  <-- ERROR" if r["error"] else ("  <-- none kept" if not r["relevant_hits"] else "")
-        print(f"{r['query']:<16}{r['raw_hits']:>4}{r['relevant_hits']:>5}  "
-              f"{r['first_part'][:21]:<22}{r['first_url_site'][:21]:<22}{r['makers_found'][:40]}{flag}")
+        flag = "  <-- ERROR" if r["error"] else ("  <-- nothing" if not r["first_part"] else "")
+        print(f"{r['query'][:13]:<14}{r['raw_hits']:>4}{r['chip_docs']:>5}{r['related_docs']:>4}  "
+              f"{r['first_part'][:19]:<20}{r['first_type'][:10]:<11}{r['first_site'][:21]:<22}"
+              f"{'yes' if r['first_official'] else '-':<4}{r['first_variants']:>4}{flag}")
 
-    found = sum(1 for r in rows if r["relevant_hits"])
-    print(f"\n{found}/{len(rows)} queries returned at least one relevant datasheet.")
+    total = len(rows)
+    found = sum(1 for r in rows if r["chip_docs"])
+    official_first = sum(1 for r in rows if r["first_official"])
+    print(f"\n{found}/{total} queries found the chip's own documents.")
+    print(f"{official_first}/{total} queries show a manufacturer-site document first.")
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys())

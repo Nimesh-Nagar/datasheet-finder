@@ -52,7 +52,7 @@ def test_alias_also_searches_with_the_real_prefix():
 
 def test_alias_search_finds_the_chip_and_drops_the_board():
     result = run(SearchService([RecordingAdapter()], QueryNormalizer(aliases=ALIASES)), "i.MX RT1062")
-    assert [h.part_number for h in result.hits] == ["MIMXRT1062DVJ6B"]
+    assert [r.hit.part_number for r in result.hits] == ["MIMXRT1062DVJ6B"]
 
 
 def test_failed_source_is_reported_once_even_with_two_terms():

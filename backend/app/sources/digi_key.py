@@ -6,7 +6,7 @@ import httpx
 
 from app.config import Settings
 from app.models import DocType, DocumentHit
-# from app.ranking.relevance import is_relevant
+from app.ranking.doctype import classify_document
 from app.sources.base import SourceAdapter, SourceError
 
 
@@ -71,25 +71,10 @@ class DigiKeyAdapter(SourceAdapter):
         except (httpx.HTTPError, ValueError) as exc:
             raise SourceError(f"DigiKey search failed: {exc}") from exc
 
-        hits: list[DocumentHit] = []
-        seen_urls: set[str] = set()
-
-        for product in data.get("Products", []):
-            hit = self._to_hit(product)
-            
-            if hit and hit.url not in seen_urls:  
-                # many variants share one datasheet
-                seen_urls.add(hit.url)
-                hits.append(hit)
-
-        # hits = [hit for hit in await DigiKeyAdapter.search(query) if is_relevant(hit, query)]
-        # hits = []
-
-        # for hit in await DigiKeyAdapter.search(query):
-        #     if is_relevant(hit, query):
-        #         hits.append(hit)
-
-        return hits
+        # Return every product, even when several share one datasheet URL:
+        # SearchService groups them by URL and lists them as variants of one document.
+        hits = (self._to_hit(product) for product in data.get("Products", []))
+        return [hit for hit in hits if hit is not None]
 
     
 
@@ -109,9 +94,10 @@ class DigiKeyAdapter(SourceAdapter):
         part_number = product.get("ManufacturerProductNumber", "")
         manufacturer = (product.get("Manufacturer") or {}).get("Name", "")
 
+        doc_type = classify_document(url, default=DocType.DATASHEET)  # DigiKey calls everything a datasheet
         return DocumentHit(
-            title=f"{part_number} datasheet",
-            document_type=DocType.DATASHEET,
+            title=f"{part_number} {doc_type.value.replace('_', ' ')}",
+            document_type=doc_type,
             url=url,
             manufacturer=manufacturer,
             part_number=part_number,

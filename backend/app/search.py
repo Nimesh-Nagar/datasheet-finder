@@ -5,6 +5,7 @@ import logging
 from dataclasses import dataclass, field
 
 from app.models import DocumentHit 
+from app.ranking.ranker import RankedHit, Ranker
 from app.ranking.relevance import is_relevant
 from app.sources.base import SourceAdapter, SourceError 
 from app.normalize.query import QueryNormalizer
@@ -17,15 +18,22 @@ class SearchResult:
     """ what one search produces: a list of hits and a list of errors """
 
     query: str
-    hits: list[DocumentHit] = field(default_factory=list)
+    hits: list[RankedHit] = field(default_factory=list)  # best first
     errors: list[str] = field(default_factory=list)
+    raw_count: int = 0                                   # hits before filtering (for diagnostics)
 
 class SearchService:
     """Runs all sources (Adapters) in parallel and merges their results."""
 
-    def __init__(self, adapters: list[SourceAdapter], normalizer: QueryNormalizer | None = None) -> None:
+    def __init__(
+        self,
+        adapters: list[SourceAdapter],
+        normalizer: QueryNormalizer | None = None,
+        ranker: Ranker | None = None,
+    ) -> None:
         self._adapters = adapters
         self._normalizer = normalizer if normalizer is not None else QueryNormalizer()
+        self._ranker = ranker if ranker is not None else Ranker()
 
     async def search(self, query: str) -> SearchResult:
         normalized = self._normalizer.normalize(query)  # once per query, not once per source
@@ -41,7 +49,7 @@ class SearchService:
         )
 
         result = SearchResult(query=query)
-        seen_urls: set[str] = set()
+        by_url: dict[str, list[DocumentHit]] = {}  # one entry per document; several parts may share it
 
         for (adapter, term), outcome in zip(jobs, outcomes):
             if isinstance(outcome, SourceError):
@@ -54,11 +62,12 @@ class SearchService:
             if isinstance(outcome, BaseException):
                 raise outcome  # re-raise, this is unexpected. bug in our code, not the source. Let it crash the server so we notice and fix it. 
     
+            result.raw_count += len(outcome)
             for hit in outcome:
-                if is_relevant(hit, normalized) and hit.url not in seen_urls: 
-                    seen_urls.add(hit.url)
-                    result.hits.append(hit)
+                if is_relevant(hit, normalized):
+                    by_url.setdefault(hit.url, []).append(hit)
 
+        result.hits = self._ranker.rank(list(by_url.values()), normalized)
         return result
 
     

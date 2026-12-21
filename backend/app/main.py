@@ -14,16 +14,41 @@ from pydantic import BaseModel
 from pathlib import Path
 
 from app.config import get_settings
-from app.models import DocumentHit
+from app.ranking.ranker import RankedHit
 from app.search import SearchService 
 from app.sources.digi_key import DigiKeyAdapter
+
+
+class HitOut(BaseModel):
+    """One document in the API response. Flat, so the web page can read hit.title, hit.url, ..."""
+
+    title: str
+    document_type: str
+    url: str
+    manufacturer: str
+    part_number: str
+    source: str
+    score: int
+    group: str                 # "chip" or "related"
+    official: bool             # on the manufacturer's own website
+    is_pdf: bool
+    variants: list[str]        # every part number that shares this document
+
+    @classmethod
+    def from_ranked(cls, r: RankedHit) -> "HitOut":
+        h = r.hit
+        return cls(
+            title=h.title, document_type=h.document_type.value, url=h.url,
+            manufacturer=h.manufacturer, part_number=h.part_number, source=h.source,
+            score=r.score, group=r.group, official=r.official, is_pdf=r.pdf, variants=list(r.variants),
+        )
 
 
 class SearchResponse(BaseModel):
     """ The Json response returned by the /search endpoint. """
 
     query: str
-    hits: list[DocumentHit]
+    hits: list[HitOut]
     errors: list[str]
 
 @asynccontextmanager
@@ -57,7 +82,11 @@ async def search(
 
     result = await service.search(q.strip())
 
-    return SearchResponse(query=result.query, hits=result.hits, errors=result.errors)
+    return SearchResponse(
+        query=result.query,
+        hits=[HitOut.from_ranked(r) for r in result.hits],
+        errors=result.errors,
+    )
 
 
 # Serve the web page from the top-level frontend/ folder (next to backend/).
