@@ -18,8 +18,8 @@ jobs:
                 echo "Commit ${{ github.sha }} on brach ${{ github.ref_name}}"
                 echo "Runner: $(uname -m), $(lsb_release -ds)"
 
-            - name: Fail on purpose
-              run: exit 1
+            # - name: Fail on purpose
+            #   run: exit 1
 
             - name: Version check
               run: |
