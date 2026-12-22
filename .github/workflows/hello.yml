@@ -1,0 +1,28 @@
+name: Hello Action
+
+on:
+  push: #any push to any branch
+  workflow_dispatch: # adds a manula 'Run Workflow' button
+
+jobs:
+    hello:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout the code
+              uses: actions/checkout@v4
+    
+            - name: Say Hello 
+              run: |
+                echo "Hello from ${{ github.actor }}"
+                echo "Commit ${{ github.sha }} on brach ${{ github.ref_name}}"
+                echo "Runner: $(uname -m), $(lsb_release -ds)"
+
+            - name: Fail on purpose
+              run: exit 1
+
+            - name: Version check
+              run: |
+                python3 --version
+                ls -al 
+
