@@ -25,7 +25,7 @@ async def main() -> None:
         normalizer = QueryNormalizer()
         for query in QUERIES:
             try:
-                hits = await adapter.search(query)
+                hits = (await adapter.search(query)).documents
                 if FILTER_RELEVANT:
                     hits = [h for h in hits if is_relevant(h, normalizer.normalize(query))]
             except SourceError as exc:

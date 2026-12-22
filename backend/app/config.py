@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     digikey_client_id: str
     digikey_client_secret: SecretStr
 
+    # DigiKey locale: which regional site, language and currency prices come back in
+    digikey_locale_site: str
+    digikey_locale_language: str
+    digikey_locale_currency: str
+
     # Mouser (optional until we build that adapter)
     mouser_api_key: SecretStr | None = None
 

@@ -14,6 +14,7 @@ from pydantic import BaseModel
 from pathlib import Path
 
 from app.config import get_settings
+from app.models import PartInfo
 from app.ranking.ranker import RankedHit
 from app.search import SearchService 
 from app.sources.digi_key import DigiKeyAdapter
@@ -49,6 +50,7 @@ class SearchResponse(BaseModel):
 
     query: str
     hits: list[HitOut]
+    parts: list[PartInfo]      # product details: photo, price, stock, specs, compliance
     errors: list[str]
 
 @asynccontextmanager
@@ -85,6 +87,7 @@ async def search(
     return SearchResponse(
         query=result.query,
         hits=[HitOut.from_ranked(r) for r in result.hits],
+        parts=result.parts,
         errors=result.errors,
     )
 

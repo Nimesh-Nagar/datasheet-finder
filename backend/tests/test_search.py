@@ -5,7 +5,7 @@ import asyncio
 from app.models import DocType, DocumentHit
 from app.normalize.query import QueryNormalizer
 from app.search import SearchService
-from app.sources.base import SourceAdapter, SourceError
+from app.sources.base import SourceAdapter, SourceError, SourceResult
 
 ALIASES = {"IMXRT1062": {"prefixes": ["MIMXRT1062"], "manufacturer": "NXP"}}
 
@@ -21,10 +21,10 @@ class RecordingAdapter(SourceAdapter):
     async def search(self, query):
         self.received.append(query)
         if query == "MIMXRT1062":  # like DigiKey: only the real prefix finds the chip
-            return [DocumentHit("RT1060 datasheet", DocType.DATASHEET, "https://nxp.com/rt1060.pdf",
-                                "NXP", "MIMXRT1062DVJ6B", self.name)]
-        return [DocumentHit("Teensy board", DocType.DATASHEET, "https://sparkfun.com/teensy.pdf",
-                            "SparkFun", "28368", self.name)]
+            return SourceResult(documents=[DocumentHit("RT1060 datasheet", DocType.DATASHEET, "https://nxp.com/rt1060.pdf",
+                                                       "NXP", "MIMXRT1062DVJ6B", self.name)])
+        return SourceResult(documents=[DocumentHit("Teensy board", DocType.DATASHEET, "https://sparkfun.com/teensy.pdf",
+                                                   "SparkFun", "28368", self.name)])
 
 
 class FailingAdapter(SourceAdapter):

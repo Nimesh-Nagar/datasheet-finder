@@ -4,9 +4,9 @@ import asyncio
 import logging 
 from dataclasses import dataclass, field
 
-from app.models import DocumentHit 
+from app.models import COMPONENT, DocumentHit, PartInfo
 from app.ranking.ranker import RankedHit, Ranker
-from app.ranking.relevance import is_relevant
+from app.ranking.relevance import is_relevant, is_relevant_part
 from app.sources.base import SourceAdapter, SourceError 
 from app.normalize.query import QueryNormalizer
 
@@ -19,6 +19,7 @@ class SearchResult:
 
     query: str
     hits: list[RankedHit] = field(default_factory=list)  # best first
+    parts: list[PartInfo] = field(default_factory=list)  # components first, then boards
     errors: list[str] = field(default_factory=list)
     raw_count: int = 0                                   # hits before filtering (for diagnostics)
 
@@ -50,6 +51,7 @@ class SearchService:
 
         result = SearchResult(query=query)
         by_url: dict[str, list[DocumentHit]] = {}  # one entry per document; several parts may share it
+        parts: dict[tuple[str, str], PartInfo] = {}  # (manufacturer, part number) -> part; drops repeats across terms
 
         for (adapter, term), outcome in zip(jobs, outcomes):
             if isinstance(outcome, SourceError):
@@ -62,12 +64,24 @@ class SearchService:
             if isinstance(outcome, BaseException):
                 raise outcome  # re-raise, this is unexpected. bug in our code, not the source. Let it crash the server so we notice and fix it. 
     
-            result.raw_count += len(outcome)
-            for hit in outcome:
+            result.raw_count += len(outcome.documents)
+            for hit in outcome.documents:
                 if is_relevant(hit, normalized):
                     by_url.setdefault(hit.url, []).append(hit)
+            for part in outcome.parts:
+                if is_relevant_part(part, normalized):
+                    parts.setdefault((part.manufacturer, part.part_number), part)
 
         result.hits = self._ranker.rank(list(by_url.values()), normalized)
+        result.parts = sorted(parts.values(), key=self._part_order)
         return result
+
+    @staticmethod
+    def _part_order(part: PartInfo):
+        """Components before boards; then active, in-stock and cheaper parts first."""
+        not_active = part.discontinued or part.end_of_life or (part.status not in ("", "Active"))
+        no_stock = not part.stock
+        price = part.unit_price if part.unit_price is not None else float("inf")
+        return (part.kind != COMPONENT, not_active, no_stock, price, part.part_number)
 
     

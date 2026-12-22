@@ -1,0 +1,199 @@
+{
+  "Products": [
+    {
+      "Description": {
+        "ProductDescription": "IC MCU 32BIT 1MB FLASH 184VFBGA",
+        "DetailedDescription": "ARM® Cortex®-M33 MCX N Microcontroller IC 32-Bit Dual-Core 150MHz 1MB (1M x 8) FLASH 184-VFBGA (9x9)"
+      },
+      "Manufacturer": {"Id": 568, "Name": "NXP USA Inc."},
+      "ManufacturerProductNumber": "MCXN236VDFT",
+      "UnitPrice": 1046.93,
+      "ProductUrl": "https://www.digikey.in/en/products/detail/nxp-usa-inc/MCXN236VDFT/22539820",
+      "DatasheetUrl": "https://www.nxp.com/docs/en/data-sheet/MCXN23x.pdf",
+      "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/8475/MFG_568%7ESOT2172-1%7EDF%7E184.jpg",
+      "ProductVariations": [
+        {
+          "DigiKeyProductNumber": "568-MCXN236VDFT-ND",
+          "PackageType": {"Id": 3, "Name": "Bulk"},
+          "StandardPricing": [
+            {"BreakQuantity": 1, "UnitPrice": 1046.93, "TotalPrice": 1046.93},
+            {"BreakQuantity": 10, "UnitPrice": 818.834, "TotalPrice": 8188.34},
+            {"BreakQuantity": 50, "UnitPrice": 727.351, "TotalPrice": 36367.55},
+            {"BreakQuantity": 100, "UnitPrice": 699.0025, "TotalPrice": 69900.25},
+            {"BreakQuantity": 260, "UnitPrice": 667.96877, "TotalPrice": 173671.8802},
+            {"BreakQuantity": 520, "UnitPrice": 650.13127, "TotalPrice": 338068.2604}
+          ],
+          "MyPricing": [],
+          "MarketPlace": false,
+          "TariffActive": true,
+          "Supplier": {"Id": 568, "Name": "NXP USA Inc."},
+          "QuantityAvailableforPackageType": 1290,
+          "MaxQuantityForDistribution": 999999999,
+          "MinimumOrderQuantity": 1,
+          "StandardPackage": 260,
+          "DigiReelFee": 0
+        }
+      ],
+      "QuantityAvailable": 1290,
+      "ProductStatus": {"Id": 0, "Status": "Active"},
+      "BackOrderNotAllowed": false,
+      "NormallyStocking": true,
+      "Discontinued": false,
+      "EndOfLife": false,
+      "Ncnr": false,
+      "PrimaryVideoUrl": "https://www.digikey.com/api/videos/videoplayer/smallplayer/6377440008112",
+      "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 506, "ParameterText": "Core Processor", "ParameterType": "String", "ValueId": "314894", "ValueText": "ARM® Cortex®-M33"},
+        {"ParameterId": 689, "ParameterText": "Core Size", "ParameterType": "String", "ValueId": "188250", "ValueText": "32-Bit Dual-Core"},
+        {"ParameterId": 143, "ParameterText": "Speed", "ParameterType": "String", "ValueId": "100399", "ValueText": "150MHz"},
+        {"ParameterId": 1113, "ParameterText": "Connectivity", "ParameterType": "String", "ValueId": "820589", "ValueText": "CAN, Ethernet, Flexcomm, I3C, SAI, SCI, USB"},
+        {"ParameterId": 1114, "ParameterText": "Peripherals", "ParameterType": "String", "ValueId": "339871", "ValueText": "DMA, POR, PWM, WDT"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "124", "ValueText": "124"},
+        {"ParameterId": 155, "ParameterText": "Program Memory Size", "ParameterType": "String", "ValueId": "120515", "ValueText": "1MB (1M x 8)"},
+        {"ParameterId": 290, "ParameterText": "Program Memory Type", "ParameterType": "String", "ValueId": "347758", "ValueText": "FLASH"},
+        {"ParameterId": 291, "ParameterText": "EEPROM Size", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 156, "ParameterText": "RAM Size", "ParameterType": "String", "ValueId": "193381", "ValueText": "352K x 8"},
+        {"ParameterId": 1112, "ParameterText": "Voltage - Supply (Vcc/Vdd)", "ParameterType": "String", "ValueId": "58218", "ValueText": "1.71V ~ 3.6V"},
+        {"ParameterId": 519, "ParameterText": "Data Converters", "ParameterType": "String", "ValueId": "306270", "ValueText": "A/D 2x16b"},
+        {"ParameterId": 283, "ParameterText": "Oscillator Type", "ParameterType": "String", "ValueId": "345714", "ValueText": "External, Internal"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212479", "ValueText": "-40°C ~ 125°C (TA)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "820593", "ValueText": "184-VFBGA (9x9)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "874683", "ValueText": "184-VFBGA"}
+      ],
+      "BaseProductNumber": {"Id": 733904, "Name": "MCXN236"},
+      "Category": {
+        "CategoryId": 32, "ParentId": 0, "Name": "Integrated Circuits (ICs)",
+        "ChildCategories": [
+          {"CategoryId": 2012, "ParentId": 32, "Name": "Embedded",
+           "ChildCategories": [{"CategoryId": 685, "ParentId": 2012, "Name": "Microcontrollers", "ChildCategories": []}]}
+        ]
+      },
+      "ManufacturerLeadWeeks": "13",
+      "ManufacturerPublicQuantity": 0,
+      "Series": {"Id": 121817, "Name": "MCX N"},
+      "Classifications": {
+        "ReachStatus": "REACH Unaffected",
+        "RohsStatus": "ROHS3 Compliant",
+        "MoistureSensitivityLevel": "3  (168 Hours)",
+        "ExportControlClassNumber": "5A992C",
+        "HtsusCode": "8542.31.0025"
+      },
+      "OtherNames": ["568-MCXN236VDFT", "935463512557"]
+    },
+    {
+      "Description": {
+        "ProductDescription": "FRDM MCXN236 EVAL BRD",
+        "DetailedDescription": "MCXN236 FRDM MCX N ARM® Cortex®-M33 MCU 32-Bit Embedded Evaluation Board"
+      },
+      "Manufacturer": {"Id": 568, "Name": "NXP USA Inc."},
+      "ManufacturerProductNumber": "FRDM-MCXN236",
+      "UnitPrice": 1964.75,
+      "ProductUrl": "https://www.digikey.in/en/products/detail/nxp-usa-inc/FRDM-MCXN236/23026475",
+      "DatasheetUrl": "",
+      "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6254/FRDM-MCXN236.jpg",
+      "ProductVariations": [
+        {
+          "DigiKeyProductNumber": "568-FRDM-MCXN236-ND",
+          "PackageType": {"Id": 3, "Name": "Bulk"},
+          "StandardPricing": [{"BreakQuantity": 1, "UnitPrice": 1964.75, "TotalPrice": 1964.75}],
+          "QuantityAvailableforPackageType": 74,
+          "MinimumOrderQuantity": 1,
+          "StandardPackage": 1
+        }
+      ],
+      "QuantityAvailable": 74,
+      "ProductStatus": {"Id": 0, "Status": "Active"},
+      "Discontinued": false,
+      "EndOfLife": false,
+      "PrimaryVideoUrl": "https://www.digikey.com/api/videos/videoplayer/smallplayer/6377359929112",
+      "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "374374", "ValueText": "MCU 32-Bit"},
+        {"ParameterId": 506, "ParameterText": "Core Processor", "ParameterType": "String", "ValueId": "314894", "ValueText": "ARM® Cortex®-M33"},
+        {"ParameterId": 1742, "ParameterText": "Platform", "ParameterType": "String", "ValueId": "904571", "ValueText": "FRDM"},
+        {"ParameterId": 984, "ParameterText": "Utilized IC / Part", "ParameterType": "String", "ValueId": "839410", "ValueText": "MCXN236"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "347431", "ValueText": "Fixed"},
+        {"ParameterId": 224, "ParameterText": "Contents", "ParameterType": "String", "ValueId": "321631", "ValueText": "Board(s)"}
+      ],
+      "BaseProductNumber": {"Id": 733904, "Name": "MCXN236"},
+      "Category": {
+        "CategoryId": 33, "ParentId": 0, "Name": "Development Boards, Kits, Programmers",
+        "ChildCategories": [
+          {"CategoryId": 2041, "ParentId": 33, "Name": "Evaluation Boards",
+           "ChildCategories": [{"CategoryId": 786, "ParentId": 2041, "Name": "Embedded MCU, DSP Evaluation Boards", "ChildCategories": []}]}
+        ]
+      },
+      "ManufacturerLeadWeeks": "13",
+      "Series": {"Id": 121817, "Name": "MCX N"},
+      "Classifications": {
+        "ReachStatus": "REACH Unaffected",
+        "RohsStatus": "ROHS3 Compliant",
+        "MoistureSensitivityLevel": "1  (Unlimited)",
+        "ExportControlClassNumber": "5A992C",
+        "HtsusCode": "8471.50.0150"
+      },
+      "OtherNames": ["935455835598", "568-FRDM-MCXN236"]
+    },
+    {
+      "Description": {
+        "ProductDescription": "IC",
+        "DetailedDescription": "ARM® Cortex®-M33F MCX N Microcontroller IC 32-Bit 150MHz 1MB (1M x 8) FLASH 100-HLQFP (14x14)"
+      },
+      "Manufacturer": {"Id": 568, "Name": "NXP USA Inc."},
+      "ManufacturerProductNumber": "MCXN236VKLT",
+      "UnitPrice": 963.66,
+      "ProductUrl": "https://www.digikey.in/en/products/detail/nxp-usa-inc/MCXN236VKLT/26220967",
+      "DatasheetUrl": "https://www.nxp.com/docs/en/data-sheet/MCXN23x.pdf",
+      "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/8919/MFG_568%7ESOT2229-1%7E%7E100.jpg",
+      "ProductVariations": [
+        {
+          "DigiKeyProductNumber": "568-MCXN236VKLT-ND",
+          "PackageType": {"Id": 17, "Name": "Tray"},
+          "StandardPricing": [
+            {"BreakQuantity": 1, "UnitPrice": 963.66, "TotalPrice": 963.66},
+            {"BreakQuantity": 10, "UnitPrice": 751.564, "TotalPrice": 7515.64},
+            {"BreakQuantity": 90, "UnitPrice": 643.78356, "TotalPrice": 57940.5204},
+            {"BreakQuantity": 180, "UnitPrice": 621.45406, "TotalPrice": 111861.7308},
+            {"BreakQuantity": 540, "UnitPrice": 593.86263, "TotalPrice": 320685.8202}
+          ],
+          "QuantityAvailableforPackageType": 0,
+          "MinimumOrderQuantity": 1,
+          "StandardPackage": 90
+        }
+      ],
+      "ProductStatus": {"Id": 0, "Status": "Active"},
+      "Discontinued": false,
+      "EndOfLife": false,
+      "PrimaryVideoUrl": "",
+      "Parameters": [
+        {"ParameterId": 506, "ParameterText": "Core Processor", "ParameterType": "String", "ValueId": "836815", "ValueText": "ARM® Cortex®-M33F"},
+        {"ParameterId": 143, "ParameterText": "Speed", "ParameterType": "String", "ValueId": "100399", "ValueText": "150MHz"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "68823", "ValueText": "100-LQFP Exposed Pad"}
+      ],
+      "BaseProductNumber": {},
+      "Category": {
+        "CategoryId": 32, "ParentId": 0, "Name": "Integrated Circuits (ICs)",
+        "ChildCategories": [
+          {"CategoryId": 2012, "ParentId": 32, "Name": "Embedded",
+           "ChildCategories": [{"CategoryId": 685, "ParentId": 2012, "Name": "Microcontrollers", "ChildCategories": []}]}
+        ]
+      },
+      "ManufacturerLeadWeeks": "13",
+      "Series": {"Id": 121817, "Name": "MCX N"},
+      "Classifications": {
+        "ReachStatus": "REACH Unaffected",
+        "RohsStatus": "ROHS3 Compliant",
+        "MoistureSensitivityLevel": "3  (168 Hours)",
+        "ExportControlClassNumber": "",
+        "HtsusCode": "8542.31.0025"
+      },
+      "OtherNames": ["935464706557", "568-MCXN236VKLT"]
+    }
+  ],
+  "ProductsCount": 8,
+  "ExactMatches": [],
+  "SearchLocaleUsed": {"Site": "IN", "Language": "en", "Currency": "INR"}
+}
