@@ -6,17 +6,17 @@ Run with `uvicorn app.main:app --reload` to start the server.
 
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
-from fastapi import FastAPI, Depends, Request, Query
+from fastapi import Depends, FastAPI, Query, Request
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel 
-from pathlib import Path
+from pydantic import BaseModel
 
 from app.config import get_settings
 from app.models import PartInfo
 from app.ranking.ranker import RankedHit
-from app.search import SearchService 
+from app.search import SearchService
 from app.sources.digi_key import DigiKeyAdapter
 
 
