@@ -1,0 +1,27 @@
+# /etc/systemd/system/silivance.service
+[Unit]
+Description=Silivance (FastAPI via uvicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=silivance
+Group=silivance
+# "current" is a symlink; every restart picks up whatever release it points to
+WorkingDirectory=/opt/silivance/current/backend
+ExecStart=/opt/silivance/current/backend/.venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 --port 8000 --workers 2 \
+    --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+# Hardening: the app can read its code but change nothing on disk
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
