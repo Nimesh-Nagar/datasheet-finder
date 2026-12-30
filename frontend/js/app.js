@@ -1,4 +1,4 @@
-// Datasheet Finder v0.1: search page logic
+// Silivance: search page logic
 //
 // Page layout after a search:
 //   1. Featured part  - photo, status, price, stock, actions, tabs (specs / pricing / compliance)
