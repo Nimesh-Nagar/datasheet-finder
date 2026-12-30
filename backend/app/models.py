@@ -2,8 +2,8 @@
 Stores information about a document.
 '''
 
-from dataclasses import dataclass 
-from enum import Enum 
+from dataclasses import dataclass
+from enum import Enum
 
 # Different types of electronic component documents.
 

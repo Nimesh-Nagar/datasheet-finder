@@ -62,6 +62,7 @@ def test_query_too_short_is_rejected():
 def test_parts_are_returned_as_json():
     import json
     from pathlib import Path
+
     from app.sources.digi_key import DigiKeyAdapter
 
     fixture = json.loads((Path(__file__).parent / "fixtures" / "digikey_search_mcxn236.json").read_text(encoding="utf-8"))

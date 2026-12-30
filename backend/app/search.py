@@ -1,14 +1,14 @@
 """ The Orchestrator: Runs every source in parallel and merges their results. """
 
 import asyncio
-import logging 
+import logging
 from dataclasses import dataclass, field
 
 from app.models import COMPONENT, DocumentHit, PartInfo
+from app.normalize.query import QueryNormalizer
 from app.ranking.ranker import RankedHit, Ranker
 from app.ranking.relevance import is_relevant, is_relevant_part
-from app.sources.base import SourceAdapter, SourceError 
-from app.normalize.query import QueryNormalizer
+from app.sources.base import SourceAdapter, SourceError
 
 logger = logging.getLogger(__name__)
 
