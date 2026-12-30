@@ -1,28 +1,33 @@
 name: Hello Action
 
 on:
-  push: #any push to any branch
-  workflow_dispatch: # adds a manula 'Run Workflow' button
+  workflow_dispatch:      # manual "Run workflow" button
+  push:
+    paths:
+      - '.github/workflows/hello.yml'   # use your actual filename
+
+permissions:
+  contents: read          # give the job only what it needs
 
 jobs:
-    hello:
-        runs-on: ubuntu-latest
+  hello:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5    # don't let a stuck job run for hours
 
-        steps:
-            - name: Checkout the code
-              uses: actions/checkout@v4
-    
-            - name: Say Hello 
-              run: |
-                echo "Hello from ${{ github.actor }}"
-                echo "Commit ${{ github.sha }} on brach ${{ github.ref_name}}"
-                echo "Runner: $(uname -m), $(lsb_release -ds)"
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4   # check for a newer major version
 
-            # - name: Fail on purpose
-            #   run: exit 1
+      - name: Say hello
+        env:
+          ACTOR: ${{ github.actor }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "Hello from $ACTOR"
+          echo "Commit $GITHUB_SHA on branch $BRANCH"
+          echo "Runner: $(uname -m), $(lsb_release -ds)"
 
-            - name: Version check
-              run: |
-                python3 --version
-                ls -al 
-
+      - name: Version check
+        run: |
+          python3 --version
+          ls -al
