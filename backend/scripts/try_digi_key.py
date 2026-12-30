@@ -5,10 +5,10 @@ import asyncio
 import httpx
 
 from app.config import get_settings
+from app.normalize.query import QueryNormalizer
+from app.ranking.relevance import is_relevant
 from app.sources.base import SourceError
 from app.sources.digi_key import DigiKeyAdapter
-from app.ranking.relevance import is_relevant
-from app.normalize.query import QueryNormalizer
 
 # QUERIES = ["STM32F407", "MCXN236", "frdm mcxn236", "esp32", "nonexistentpartnumber12345", "LM317", "ATmega328P", "74HC595", "ADXL345", "MAX7219"]
 

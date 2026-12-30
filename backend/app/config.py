@@ -22,9 +22,10 @@ class Settings(BaseSettings):
     digikey_client_secret: SecretStr
 
     # DigiKey locale: which regional site, language and currency prices come back in
-    digikey_locale_site: str
-    digikey_locale_language: str
-    digikey_locale_currency: str
+    # Defaults matter: tests and CI run without a .env file. Override in .env if needed.
+    digikey_locale_site: str = "IN"
+    digikey_locale_language: str = "en"
+    digikey_locale_currency: str = "INR"
 
     # Mouser (optional until we build that adapter)
     mouser_api_key: SecretStr | None = None

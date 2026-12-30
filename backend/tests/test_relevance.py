@@ -1,6 +1,6 @@
 from app.models import DocType, DocumentHit
-from app.ranking.relevance import is_relevant, normalize
 from app.normalize.query import QueryNormalizer
+from app.ranking.relevance import is_relevant, normalize
 
 NO_ALIASES = QueryNormalizer(aliases={})
 
