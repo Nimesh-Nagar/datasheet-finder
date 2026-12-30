@@ -3,6 +3,7 @@ name: Hello Action
 on:
   workflow_dispatch:      # manual "Run workflow" button
   push:
+    branches: [master, dev-*]
     paths:
       - '.github/workflows/hello.yml'   # use your actual filename
 
