@@ -31,9 +31,9 @@ class Settings(BaseSettings):
     mouser_api_key: SecretStr | None = None
 
     # Application
-    app_name: str = "Datasheet Finder"
+    app_name: str = "Silivance"
     app_version: str = "0.1.0"
-    app_description: str = "Find datasheets and reference manuals for electronic components."
+    app_description: str = "Know your silicon. Build with confidence."
 
 
 @lru_cache
