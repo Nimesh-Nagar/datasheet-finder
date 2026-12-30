@@ -66,7 +66,7 @@ async def lifespan(app: FastAPI):
     # leaving the "async with" closes the client's connections cleanly
 
 
-app = FastAPI(title="Datasheet Finder", lifespan=lifespan)
+app = FastAPI(title="Silivance", description="Know your silicon. Build with confidence.", lifespan=lifespan)
 
 def get_search_service(request: Request) -> SearchService:
     """Dependency: hands each request the service created at startup."""
